@@ -7,6 +7,7 @@ import JoinChoiceScreen from './components/JoinChoiceScreen'
 import NewPasswordScreen from './components/NewPasswordScreen'
 import SetupScreen, { type StartOptions } from './components/SetupScreen'
 import { acikOyunuOku, acikOyunuSil, acikOyunuYaz } from './acikOyun'
+import { ekranBildir } from './analiz'
 import { randomRoomCode } from './net/odakodu'
 
 /*
@@ -102,6 +103,16 @@ export default function App() {
     if (screen.s === 'game') acikOyunuYaz(screen.config)
     else acikOyunuSil()
   }, [screen])
+
+  /*
+    Ölçüme ekran değişimini bildir. Bağımlılık `screen` değil `screen.s`:
+    `setScreen` her çağrıda yeni bir nesne üretiyor, nesneye bakılsaydı aynı
+    ekran tekrar kurulduğunda ikinci kez sayılırdı. Anahtar yoksa (`VITE_GA_ID`
+    boş) `ekranBildir` hiçbir şey yapmıyor — geliştirmede ölçüm kapalı.
+  */
+  useEffect(() => {
+    ekranBildir(screen.s)
+  }, [screen.s])
   // Davet linkiyle gelen kişi önce seçim ekranını görür; giriş duvarına
   // ancak "hesabımla gireyim" derse takılır.
   // Yenilemeden sonra misafir oyununa geri dönüldüyse giriş duvarı çıkmasın:

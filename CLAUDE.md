@@ -646,7 +646,15 @@ tuzaklar duruyor, yeni açık iş yok.
       park kayıtları (A/MX/mail/ftp) silindi, NS `dns1/dns2.turhost.com`.
       Depo tarafı bitti (`public/CNAME`, `og:*`, `apple-touch-icon` yolları,
       `sw.js` v5); Pages'te özel alan adı ve **Enforce HTTPS** açık, sertifika
-      onaylı (`birliktepuzzle.com` + `www`, 2026-12-01'e kadar). Panel işleri:
+      onaylı (`birliktepuzzle.com` + `www`). Panel işleri:
+      - **Sertifikaya bitiş tarihi yazma, kendiliğinden yenileniyor.** Buraya
+        bir kez "2026-12-01'e kadar" diye yazılmıştı; o tarih geçince kayıt
+        yanlış göründü, oysa GitHub Pages 1 Kasım'da yenilemişti (2026-12-08'de
+        ölçüldü, 2027-01-30'a kadar geçerli). Bakmak gerekirse tek komut:
+        `gh api repos/fetiicolak/puzzle/pages --jq '.https_certificate.state'`
+      - **Alan adı kaydının otomatiği yok: 2027-09-02'de bitiyor** (Çizgi
+        Telekomünikasyon, 2026-09-02'de alındı). Sertifikanın aksine
+        yenilenmezse site de posta da durur.
       - [x] Supabase → URL Configuration yapıldı; `verify` uç noktasıyla
             ölçüldü: apeks ve `localhost:5173` izinli, Site URL yeni alan adı.
       - [x] Supabase → SMTP Settings → Sender email yapıldı; gelen postanın

@@ -35,6 +35,8 @@ jobs:
           VITE_TURN_URLS: ${{ secrets.VITE_TURN_URLS }}
           VITE_TURN_USERNAME: ${{ secrets.VITE_TURN_USERNAME }}
           VITE_TURN_CREDENTIAL: ${{ secrets.VITE_TURN_CREDENTIAL }}
+          # Boşsa ölçüm kapalı kalır, derleme yine başarılı olur.
+          VITE_GA_ID: ${{ secrets.VITE_GA_ID }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
