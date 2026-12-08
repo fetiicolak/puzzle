@@ -708,7 +708,9 @@
           <div class="alan">birliktepuzzle<em>.com</em></div>
           <div class="madde" id="cta1"><b>Ücretsiz</b> — kurulum yok, tarayıcıda açılıyor</div>
           <div class="madde" id="cta2">Uygulama olarak ana ekrana eklenebilir</div>
-          <div class="madde" id="cta3">Fotoğrafını seç · Linki gönder · Beraber çöz</div>
+          <div class="madde" id="cta3">
+            <b>Kendi fotoğrafın yapboza dönüşür</b><br />Linki gönder · Beraber çözün
+          </div>
         </div>
 
         <div id="flas"></div>
@@ -932,7 +934,12 @@
           cta: [
             '<b>Ücretsiz</b> — kurulum yok, tarayıcıda açılıyor',
             'Uygulama olarak ana ekrana eklenebilir',
-            'Fotoğrafını seç · Linki gönder · Beraber çöz',
+            // "Fotoğrafını seç" olayı anlatmıyordu: asıl iş kendi
+            // fotoğrafının yapboza dönüşmesi, kapanışta bunu söyleyen tek
+            // satır bu. Üçü tek satıra sığmıyor (ölçüldü: 38 px'te 1005 px,
+            // kutu 900) — ilk adım kendi satırına alındı ve koyulaştırıldı,
+            // kalan iki adım ritmi koruyor.
+            '<b>Kendi fotoğrafın yapboza dönüşür</b><br />Linki gönder · Beraber çözün',
           ],
           // Kilit kartının sözcükleri ürünle birebir aynı tutuldu
           // (HomeScreen'deki `geriSayim`). Videoyu görüp siteye gelen kişi
@@ -982,7 +989,7 @@
           cta: [
             '<b>Free</b> — no install, runs in the browser',
             'Add it to your home screen like an app',
-            'Pick a photo · Send the link · Solve together',
+            '<b>Your own photo becomes the puzzle</b><br />Send the link · Solve together',
           ],
           kilitAd: 'New Year',
           kilitTarih: '31 December · 00:00',
