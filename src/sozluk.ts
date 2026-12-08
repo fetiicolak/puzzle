@@ -448,8 +448,8 @@ export const SOZLUK: Record<string, string> = {
   Profil: 'Profile',
   Çıkış: 'Sign out',
   Misafirsin: 'You are a guest',
-  "Fotoğrafını seç, linki gönder, aynı puzzle'ı beraber çözün.":
-    'Pick a photo, send the link, and solve the same puzzle together.',
+  'Kendi fotoğrafın yapboza dönüşür. Linki gönder, beraber çözün.':
+    'Your own photo becomes the puzzle. Send the link, solve it together.',
   'Hazırlanıyor…': 'Getting ready…',
   'Fotoğraf yükle': 'Upload a photo',
   'ya da fotoğrafı sürükleyip buraya bırak': 'or drag a photo and drop it here',

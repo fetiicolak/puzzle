@@ -472,7 +472,7 @@ export default function HomeScreen({ onPickImage, onResume, onResumeRemote, onSi
           Birlikte <span>Puzzle</span>
         </h1>
         <p className="subtitle">
-          {ceviri("Fotoğrafını seç, linki gönder, aynı puzzle'ı beraber çözün.")}
+          {ceviri('Kendi fotoğrafın yapboza dönüşür. Linki gönder, beraber çözün.')}
         </p>
       </header>
 
