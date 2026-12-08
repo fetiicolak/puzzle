@@ -42,6 +42,7 @@ const FPS = Number(arg('fps', 30))
 const DIL = arg('dil', 'tr')
 const ESER = arg('eser', '')
 const PARCA = arg('parca', '')
+const TEMA = arg('tema', '')
 const SUNUCU = arg('sunucu', 'http://localhost:5173')
 const CIKTI = path.resolve(arg('cikti', `reklam-tanitim-${DIL}.mp4`))
 
@@ -73,6 +74,7 @@ async function kareleriCiz(klasor) {
   if (DIL === 'en') adres += '&dil=en'
   if (ESER) adres += '&eser=' + ESER
   if (PARCA) adres += '&parca=' + PARCA
+  if (TEMA) adres += '&tema=' + TEMA
 
   const tarayici = await puppeteer.launch({
     executablePath: chromeBul(),

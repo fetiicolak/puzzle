@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <!-- Kış kasabası. Zemin kar olduğu için bilerek dokulu: tepe çizgileri,
+       çit, ağaç gölgeleri ve yağan kar beyaz alanı bölüyor. Düz beyaz
+       bırakılırsa alt sıradaki parçalar birbirinin yerine geçiyor. -->
+  <defs>
+    <linearGradient id="aksam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1b36"/>
+      <stop offset="0.45" stop-color="#27406b"/>
+      <stop offset="0.78" stop-color="#5b6f96"/>
+      <stop offset="1" stop-color="#9aabc4"/>
+    </linearGradient>
+    <radialGradient id="ayhale" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff6d6" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#fff6d6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="zemin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2f8ff"/>
+      <stop offset="1" stop-color="#c3d4e8"/>
+    </linearGradient>
+    <linearGradient id="cati" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d4e3f2"/>
+    </linearGradient>
+    <g id="cam">
+      <path d="M0 0 L-34 0 L0 -58 L34 0 Z" fill="#1c5540"/>
+      <path d="M0 -24 L-27 -24 L0 -74 L27 -24 Z" fill="#246a4f"/>
+      <path d="M0 -48 L-20 -48 L0 -92 L20 -48 Z" fill="#2c7d5c"/>
+      <rect x="-5" y="0" width="10" height="16" fill="#4a3321"/>
+      <path d="M-34 0 L34 0 L28 7 L0 1 L-28 7 Z" fill="#eaf4ff" opacity="0.8"/>
+      <path d="M-27 -24 L27 -24 L22 -17 L0 -23 L-22 -17 Z" fill="#eaf4ff" opacity="0.7"/>
+      <path d="M-20 -48 L20 -48 L16 -41 L0 -47 L-16 -41 Z" fill="#eaf4ff" opacity="0.7"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#aksam)"/>
+
+  <!-- ay ve yıldızlar -->
+  <circle cx="980" cy="150" r="180" fill="url(#ayhale)"/>
+  <circle cx="980" cy="150" r="62" fill="#fff6d6"/>
+  <circle cx="958" cy="136" r="11" fill="#e8dcb8" opacity="0.6"/>
+  <circle cx="996" cy="172" r="8" fill="#e8dcb8" opacity="0.5"/>
+  <circle cx="1004" cy="128" r="6" fill="#e8dcb8" opacity="0.45"/>
+  <g fill="#fff">
+    <g opacity="0.85">
+      <circle cx="80" cy="70" r="2.5"/><circle cx="210" cy="130" r="2"/><circle cx="340" cy="60" r="2.5"/>
+      <circle cx="470" cy="140" r="2"/><circle cx="600" cy="70" r="2.5"/><circle cx="720" cy="150" r="2"/>
+      <circle cx="840" cy="60" r="2.5"/><circle cx="1130" cy="90" r="2"/><circle cx="1180" cy="230" r="2.5"/>
+      <circle cx="140" cy="240" r="2"/><circle cx="420" cy="260" r="2"/><circle cx="660" cy="250" r="2.5"/>
+    </g>
+    <g opacity="0.4">
+      <circle cx="280" cy="200" r="1.8"/><circle cx="520" cy="210" r="1.8"/><circle cx="760" cy="230" r="1.8"/>
+      <circle cx="40" cy="170" r="1.8"/><circle cx="900" cy="300" r="1.8"/><circle cx="1090" cy="320" r="1.8"/>
+      <circle cx="180" cy="340" r="1.8"/><circle cx="380" cy="350" r="1.8"/><circle cx="580" cy="330" r="1.8"/>
+    </g>
+  </g>
+
+  <!-- uzak tepeler -->
+  <path d="M0 520 C 140 450, 300 500, 440 470 C 580 440, 700 500, 840 475 C 980 450, 1100 505, 1200 480 L1200 620 L0 620 Z" fill="#415a84"/>
+  <path d="M0 560 C 160 505, 320 560, 480 530 C 640 500, 780 560, 940 532 C 1060 510, 1140 552, 1200 540 L1200 660 L0 660 Z" fill="#6b80a6"/>
+
+  <!-- uzak çamlar -->
+  <g opacity="0.55">
+    <use href="#cam" transform="translate(70 560) scale(0.65)"/>
+    <use href="#cam" transform="translate(190 575) scale(0.5)"/>
+    <use href="#cam" transform="translate(300 560) scale(0.6)"/>
+    <use href="#cam" transform="translate(900 565) scale(0.55)"/>
+    <use href="#cam" transform="translate(1010 555) scale(0.68)"/>
+    <use href="#cam" transform="translate(1130 572) scale(0.5)"/>
+  </g>
+
+  <!-- kar zemini -->
+  <path d="M0 630 C 180 595, 360 650, 540 625 C 720 600, 900 655, 1080 628 C 1140 619, 1170 630, 1200 626 L1200 900 L0 900 Z" fill="url(#zemin)"/>
+  <g stroke="#a9bfd8" stroke-width="2.5" fill="none" opacity="0.55">
+    <path d="M0 700 C 200 672, 420 712, 620 690 C 820 668, 1000 706, 1200 686"/>
+    <path d="M0 780 C 220 752, 460 792, 680 768 C 900 744, 1060 780, 1200 762"/>
+    <path d="M0 850 C 240 826, 480 862, 720 840 C 940 820, 1080 848, 1200 836"/>
+  </g>
+
+  <!-- evler -->
+  <g stroke="#2b3b55" stroke-width="2.5">
+    <!-- sol ev -->
+    <rect x="130" y="590" width="170" height="130" fill="#8c5a3c"/>
+    <path d="M115 595 L215 520 L315 595 Z" fill="url(#cati)"/>
+    <rect x="245" y="535" width="24" height="52" fill="#6b4530"/>
+    <rect x="243" y="528" width="28" height="10" fill="#eaf4ff"/>
+    <rect x="160" y="620" width="40" height="40" fill="#ffd166"/>
+    <rect x="235" y="620" width="40" height="40" fill="#ffd166"/>
+    <rect x="193" y="676" width="46" height="44" fill="#5a3a22"/>
+    <!-- orta ev (büyük) -->
+    <rect x="460" y="560" width="230" height="170" fill="#a8534b"/>
+    <path d="M440 566 L575 468 L710 566 Z" fill="url(#cati)"/>
+    <rect x="636" y="490" width="26" height="62" fill="#6b4530"/>
+    <rect x="634" y="482" width="30" height="11" fill="#eaf4ff"/>
+    <rect x="492" y="596" width="48" height="46" fill="#ffd166"/>
+    <rect x="610" y="596" width="48" height="46" fill="#ffd166"/>
+    <rect x="551" y="520" width="48" height="36" fill="#9ad7ff"/>
+    <rect x="548" y="672" width="54" height="58" fill="#5a3a22"/>
+    <!-- sağ ev -->
+    <rect x="840" y="600" width="160" height="124" fill="#4f6b8c"/>
+    <path d="M826 606 L920 538 L1014 606 Z" fill="url(#cati)"/>
+    <rect x="862" y="628" width="38" height="38" fill="#ffd166"/>
+    <rect x="938" y="628" width="38" height="38" fill="#9ad7ff"/>
+    <rect x="896" y="682" width="44" height="42" fill="#33475f"/>
+  </g>
+
+  <!-- pencere çıtaları -->
+  <g stroke="#6b4530" stroke-width="3" opacity="0.8">
+    <path d="M180 620 V660"/><path d="M160 640 H200"/>
+    <path d="M255 620 V660"/><path d="M235 640 H275"/>
+    <path d="M516 596 V642"/><path d="M492 619 H540"/>
+    <path d="M634 596 V642"/><path d="M610 619 H658"/>
+    <path d="M575 520 V556"/><path d="M551 538 H599"/>
+    <path d="M881 628 V666"/><path d="M862 647 H900"/>
+    <path d="M957 628 V666"/><path d="M938 647 H976"/>
+  </g>
+
+  <!-- pencere ışığının kara düşmesi -->
+  <g fill="#ffd166" opacity="0.14">
+    <path d="M160 660 L200 660 L228 730 L132 730 Z"/>
+    <path d="M492 642 L540 642 L574 736 L458 736 Z"/>
+    <path d="M610 642 L658 642 L692 736 L576 736 Z"/>
+    <path d="M862 666 L900 666 L926 732 L836 732 Z"/>
+  </g>
+
+  <!-- baca dumanı -->
+  <g fill="#cfd9e8" opacity="0.35">
+    <circle cx="257" cy="505" r="13"/><circle cx="265" cy="478" r="17"/><circle cx="252" cy="446" r="21"/>
+    <circle cx="266" cy="410" r="25"/>
+    <circle cx="649" cy="458" r="14"/><circle cx="638" cy="428" r="18"/><circle cx="652" cy="394" r="23"/>
+    <circle cx="640" cy="354" r="27"/>
+  </g>
+
+  <!-- ön plan çamları -->
+  <use href="#cam" transform="translate(70 790) scale(1.5)"/>
+  <use href="#cam" transform="translate(360 760) scale(1.15)"/>
+  <use href="#cam" transform="translate(770 775) scale(1.3)"/>
+  <use href="#cam" transform="translate(1110 800) scale(1.6)"/>
+  <use href="#cam" transform="translate(1000 745) scale(0.95)"/>
+  <use href="#cam" transform="translate(230 735) scale(0.85)"/>
+
+  <!-- çit -->
+  <g stroke="#6b4530" stroke-width="7" stroke-linecap="round">
+    <path d="M420 860 V800"/><path d="M470 856 V798"/><path d="M520 860 V800"/><path d="M570 854 V796"/>
+    <path d="M620 860 V800"/><path d="M670 856 V798"/>
+  </g>
+  <g stroke="#7d5234" stroke-width="6" stroke-linecap="round">
+    <path d="M412 816 H678"/><path d="M412 842 H678"/>
+  </g>
+  <g fill="#f2f8ff" opacity="0.8">
+    <rect x="414" y="794" width="14" height="6" rx="3"/><rect x="464" y="790" width="14" height="6" rx="3"/>
+    <rect x="514" y="794" width="14" height="6" rx="3"/><rect x="564" y="788" width="14" height="6" rx="3"/>
+    <rect x="614" y="794" width="14" height="6" rx="3"/><rect x="664" y="790" width="14" height="6" rx="3"/>
+  </g>
+
+  <!-- yağan kar -->
+  <g fill="#fff">
+    <g opacity="0.9">
+      <circle cx="120" cy="180" r="4"/><circle cx="300" cy="330" r="5"/><circle cx="520" cy="200" r="4"/>
+      <circle cx="700" cy="360" r="5"/><circle cx="880" cy="230" r="4"/><circle cx="1060" cy="420" r="5"/>
+      <circle cx="200" cy="470" r="4"/><circle cx="440" cy="520" r="5"/><circle cx="760" cy="500" r="4"/>
+      <circle cx="1150" cy="560" r="4"/>
+    </g>
+    <g opacity="0.55">
+      <circle cx="60" cy="300" r="3"/><circle cx="240" cy="90" r="3"/><circle cx="400" cy="420" r="3"/>
+      <circle cx="560" cy="100" r="3"/><circle cx="640" cy="470" r="3"/><circle cx="820" cy="120" r="3"/>
+      <circle cx="950" cy="470" r="3"/><circle cx="1100" cy="190" r="3"/><circle cx="330" cy="650" r="3"/>
+      <circle cx="800" cy="650" r="3"/><circle cx="150" cy="620" r="3"/><circle cx="1020" cy="620" r="3"/>
+      <circle cx="480" cy="700" r="3"/><circle cx="900" cy="710" r="3"/><circle cx="260" cy="790" r="3"/>
+      <circle cx="1130" cy="700" r="3"/>
+    </g>
+    <g opacity="0.3">
+      <circle cx="170" cy="400" r="7"/><circle cx="620" cy="260" r="7"/><circle cx="1000" cy="340" r="7"/>
+      <circle cx="380" cy="160" r="7"/><circle cx="860" cy="420" r="7"/><circle cx="40" cy="520" r="7"/>
+      <circle cx="700" cy="780" r="7"/><circle cx="330" cy="860" r="7"/><circle cx="960" cy="840" r="7"/>
+    </g>
+  </g>
+</svg>

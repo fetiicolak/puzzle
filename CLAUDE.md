@@ -530,6 +530,22 @@ Kural: **kare başına yapılan iş parça sayısıyla büyümemeli.**
     yasaklıyor. Telif çizgisi eserlerde ne ise müzikte de o.
 - **Örnek eserler kamu malı** (sahibi 70+ yıl önce vefat etmiş) veya CC0.
   Telifli eser eklenmez — Picasso bu yüzden reddedildi.
+  - **Desenler (SVG) elle yazılıyor, indirilmiyor.** `gunbatimi`, `kalpler`,
+    `mozaik` ve yılbaşı dördü 1200×900 elle çizilmiş SVG; telif sorusu hiç
+    açılmıyor, dosyalar 2-10 KB ve her çözünürlükte net. Ekledikten sonra
+    **XML olarak ayrıştığını doğrula** — ikon maddesindeki tuzak burada da
+    geçerli, tarayıcı bozuk SVG'yi sessizce boş gösteriyor.
+  - **Yeni desende düz alan bırakma, ölçerek bak.** Düz zeminden kesilen
+    parçalar birbirinin yerine geçiyor. Ölçüt: görseli 12×9 hücreye bölüp
+    (bir hücre ≈ bir parça) birbirinden ayırt edilemeyen hücre çiftlerinin
+    oranı. Ölçüldü 2026-12-08 — `mona-lisa` %4,2 · `mozaik` %4,7 ·
+    `kis-kasabasi` %5,1 · `gunbatimi` %7,7 · `yilbasi-agaci` %8,0 ·
+    `yeni-yil-gecesi` %13,5 · `gece-devriyesi` %18,5 · `kar-taneleri` %19,7
+    · `kalpler` %21,6. %20 üstü oynanabilir ama zor; yeni desen bu aralığın
+    dışına çıkıyorsa yıldız/kar/pencere gibi doku ekleyip tekrar ölç.
+  - **Yılbaşı dördü mevsimlik değil, listedeki yerleri mevsimlik.**
+    `SAMPLES`'ın başında duruyorlar (galeri ilk 12'yi gösteriyor); ocakta
+    aşağı alınabilirler, kategori kalsın — kar temalı eser yıl boyu duruyor.
 - **"Şu an sitede" tek sütunla çözülüyor** (`profiles.last_seen`, `nabizAt`).
   Realtime kanalı ya da ayrı oturum defteri yok: sekme kapansa, ağ kopsa,
   telefon uykuya geçse bile damga eskiyor ve kişi kendiliğinden çevrimdışı

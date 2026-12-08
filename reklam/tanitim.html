@@ -21,6 +21,11 @@
         ?dil=en               İngilizce metinler
         ?kayit                kumanda baştan gizli
         ?parca=30             hedef parça sayısı
+        ?tema=yilbasi         MEVSİMLİK: özel gün kilidi hikâyesi (16,4 sn).
+                              Araya kilit sahnesi giriyor, metinler değişiyor,
+                              tahtaya yılbaşı tablosu geliyor ve ADIM 1'de
+                              hazır tabloların şeridi görünüyor.
+                              Ocakta silinebilir; varsayılan tema etkilenmez.
 
       Kesim matematiği `src/engine/cutter.ts`'ten birebir kopyalandı —
       mulberry32 + generateCut + piecePath. Sahte parça çizmek yerine gerçek
@@ -230,6 +235,98 @@
         background: rgba(95, 211, 160, 0.92);
         color: #08221a;
         border-bottom-right-radius: 6px;
+      }
+
+      /* ---- özel gün kilidi (MEVSİMLİK, ?tema=yilbasi) ---- */
+      /* Üründeki kilitli tablo kartını taklit ediyor: asma kilit, tablonun
+         adı, açılacağı tarih ve geri sayım. Metinler ürünün kendi
+         sözcükleriyle ("23 gün 4 saat kaldı", "açıldı"), yoksa videoyu
+         görüp siteye gelen kişi aynı şeyi bulamıyor.
+         Ocakta bu blok silinebilir; `normal` tema onu hiç kullanmıyor. */
+      /* MEVSİMLİK (?tema=yilbasi): hazır yılbaşı tabloları şeridi.
+         Adım yazısı 230'da başlayıp ~460'ta bitiyor, tahta 670'te
+         başlıyor — şerit bu iki boşluğun arasına oturuyor. */
+      #galeri {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 506px;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        opacity: 0;
+        will-change: opacity, transform;
+      }
+      #galeri figure {
+        margin: 0;
+        width: 168px;
+        height: 126px;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 2px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+      }
+      /* Tahtaya düşen tablo: izleyici şeritteki hangisi olduğunu görsün */
+      #galeri figure.secili {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 5px rgba(255, 93, 125, 0.3), 0 18px 40px rgba(0, 0, 0, 0.55);
+      }
+      #galeri img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      #kilit {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 690px;
+        text-align: center;
+        opacity: 0;
+        will-change: opacity, transform;
+      }
+      #kilit .kart {
+        display: inline-block;
+        width: 640px;
+        padding: 46px 40px 40px;
+        border-radius: 32px;
+        background: rgba(20, 15, 30, 0.96);
+        border: 1px solid rgba(255, 214, 160, 0.45);
+        box-shadow: 0 30px 70px rgba(0, 0, 0, 0.62);
+      }
+      #kilit .asma {
+        display: block;
+        width: 96px;
+        height: 96px;
+        margin: 0 auto 24px;
+        color: var(--altin);
+      }
+      /* Açılırken kol yukarı kalkıp yana dönüyor; dönme ekseni sağ menteşe. */
+      #kilit .kol {
+        transform-origin: 70px 46px;
+      }
+      #kilit .ad {
+        font-size: 46px;
+        font-weight: 800;
+        letter-spacing: -1px;
+      }
+      #kilit .tarih {
+        margin-top: 10px;
+        font-size: 30px;
+        color: var(--muted);
+      }
+      #kilit .ayrac {
+        height: 1px;
+        margin: 28px 0 24px;
+        background: rgba(255, 255, 255, 0.14);
+      }
+      #kilit .sayac {
+        font-size: 44px;
+        font-weight: 800;
+        color: var(--altin);
+        font-variant-numeric: tabular-nums;
       }
 
       /* ---- görüşme paneli (çözerken) ---- */
@@ -536,6 +633,31 @@
           <div class="adim-alt" id="adimAlt">Kendi fotoğrafın ya da hazır tablolar</div>
         </div>
 
+        <!-- MEVSİMLİK (?tema=yilbasi): ADIM 1'de hazır yılbaşı tabloları.
+             İçini `galeriKur()` dolduruyor; normal temada boş kalıyor. -->
+        <div id="galeri"></div>
+
+        <!-- MEVSİMLİK (?tema=yilbasi). Ocakta bu blok silinebilir. -->
+        <div id="kilit">
+          <div class="kart">
+            <svg class="asma" viewBox="0 0 100 100" aria-hidden="true">
+              <path
+                class="kol"
+                d="M30 46 V32 a20 20 0 0 1 40 0 V46"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="9"
+                stroke-linecap="round"
+              />
+              <rect class="govde" x="20" y="46" width="60" height="44" rx="11" fill="currentColor" />
+            </svg>
+            <div class="ad" id="kilitAd">Yılbaşı</div>
+            <div class="tarih" id="kilitTarih">31 Aralık · 00:00</div>
+            <div class="ayrac"></div>
+            <div class="sayac" id="kilitSayac">23 gün 4 saat kaldı</div>
+          </div>
+        </div>
+
         <div class="kat" id="ozellik"><span id="ozellikYazi">Aynı anda, aynı tahtada</span></div>
 
         <div id="kamera">
@@ -719,7 +841,12 @@
          ========================================================== */
 
       const sorgu = new URLSearchParams(location.search)
-      const ESER = sorgu.get('eser') || 'kaplumbaga-terbiyecisi'
+      // Tema burada okunuyor, aşağıdaki çizelgeden önce: varsayılan eser de
+      // temaya bağlı (yılbaşında tahtada yılbaşı tablosu duruyor).
+      const TEMA = sorgu.get('tema') === 'yilbasi' ? 'yilbasi' : 'normal'
+      // Uzantı yazılabilir; yazılmazsa önce .jpg, sonra .svg denenir.
+      const ESER =
+        sorgu.get('eser') || (TEMA === 'yilbasi' ? 'yilbasi-agaci.svg' : 'kaplumbaga-terbiyecisi')
       const HEDEF_PARCA = Number(sorgu.get('parca')) || 30
       let dil = sorgu.get('dil') === 'en' ? 'en' : 'tr'
 
@@ -730,15 +857,42 @@
       // Toplam 15,1 sn. Önce 28 sn'ydi: Instagram/TikTok'ta 10-15 sn'lik
       // videolar daha çok izleniyor, uzun olan ortasından bırakılıyor.
       // Kısaltma özellik atarak değil, her sahneyi sıkıştırarak yapıldı.
-      const S = {
-        siyah: [0.0, 0.25],
-        giris: [0.25, 2.5],
-        foto: [2.5, 3.7],
-        dagil: [3.7, 4.8],
-        coz: [4.8, 9.6],
-        bitis: [9.6, 12.8],
-        cta: [12.8, 15.1],
+      /*
+        İki zaman çizelgesi var çünkü iki ayrı hikâye anlatılıyor:
+
+        - `normal` (varsayılan): ürün nasıl çalışıyor. Sürekli kullanılacak.
+        - `yilbasi` (`?tema=yilbasi`): **özel gün kilidi** hikâyesi. Araya
+          `kilit` diye fazladan bir sahne giriyor — kurulumdaki tarih
+          seçimi, kilitli kart ve geri sayım. MEVSİMLİK; ocakta bu temayı
+          ve `#kilit` katmanını silebilirsin, `normal` tema hiç etkilenmez.
+
+        `kilit` sahnesi `normal` temada **sıfır uzunlukta** (foto ile dagil
+        aynı ana düşüyor), böylece tek bir `yazilar()` iki çizelgeyi de
+        besliyor ve ikinci bir kod yolu açılmıyor.
+      */
+      const CIZELGE = {
+        normal: {
+          siyah: [0.0, 0.25],
+          giris: [0.25, 2.5],
+          foto: [2.5, 3.7],
+          kilit: [3.7, 3.7],
+          dagil: [3.7, 4.8],
+          coz: [4.8, 9.6],
+          bitis: [9.6, 12.8],
+          cta: [12.8, 15.1],
+        },
+        yilbasi: {
+          siyah: [0.0, 0.25],
+          giris: [0.25, 2.4],
+          foto: [2.4, 3.55],
+          kilit: [3.55, 6.75],
+          dagil: [6.75, 7.85],
+          coz: [7.85, 11.55],
+          bitis: [11.55, 14.35],
+          cta: [14.35, 16.4],
+        },
       }
+      const S = CIZELGE[TEMA]
       const TOPLAM = S.cta[1]
 
       // Bitişte tahta küçülüp yukarı kayıyor; tamamlanan fotoğraf hatıra
@@ -780,6 +934,28 @@
             'Uygulama olarak ana ekrana eklenebilir',
             'Fotoğrafını seç · Linki gönder · Beraber çöz',
           ],
+          // Kilit kartının sözcükleri ürünle birebir aynı tutuldu
+          // (HomeScreen'deki `geriSayim`). Videoyu görüp siteye gelen kişi
+          // aynı ifadeyi bulmalı.
+          kilitAd: 'Yılbaşı',
+          kilitTarih: '31 Aralık · 00:00',
+          sayacKalan: '{gun} gün {saat} saat kaldı',
+          sayacAcildi: 'açıldı',
+          // MEVSİMLİK: yalnızca ?tema=yilbasi'da taban metinlerin üstüne biniyor
+          yilbasi: {
+            kancaUst: 'Yılbaşına sayılı gün kaldı',
+            kanca: ['hediyeni şimdiden', 'kilitle'],
+            adim: [
+              ['ADIM 1', 'Yılbaşı tablosunu seç', 'Ya da birlikte çektiğiniz bir kare'],
+              ['ADIM 2', 'Yılbaşı gecesine kilitle', 'O güne kadar kimse açamaz'],
+              ['ADIM 3', 'Gece yarısı birlikte çözün', 'Aynı anda, aynı tahtada'],
+            ],
+            surpriz: [
+              'KURARKEN SAKLANAN SÜRPRİZ MESAJ',
+              'Yeni yılda da yanımda ol. İyi ki varsın.',
+              '— A',
+            ],
+          },
         },
         en: {
           slogan: 'Two of you. One puzzle.',
@@ -808,7 +984,32 @@
             'Add it to your home screen like an app',
             'Pick a photo · Send the link · Solve together',
           ],
+          kilitAd: 'New Year',
+          kilitTarih: '31 December · 00:00',
+          sayacKalan: '{gun} days {saat} hours left',
+          sayacAcildi: 'unlocked',
+          yilbasi: {
+            kancaUst: 'New Year is almost here',
+            kanca: ['lock your gift', 'in advance'],
+            adim: [
+              ['STEP 1', 'Pick a New Year artwork', 'Or a photo of the two of you'],
+              ['STEP 2', 'Lock it to New Year’s Eve', 'No one can open it before then'],
+              ['STEP 3', 'Solve it together at midnight', 'Same time, same board'],
+            ],
+            surpriz: [
+              'THE MESSAGE HIDDEN AT SETUP',
+              'Here’s to another year with you.',
+              '— A',
+            ],
+          },
         },
+      }
+
+      // Mevsimlik metinler taban metinlerin üstüne bir kez biniyor; böylece
+      // koddaki bütün `METIN[dil]` okumaları olduğu gibi çalışmaya devam
+      // ediyor ve ikinci bir metin yolu açılmıyor.
+      if (TEMA === 'yilbasi') {
+        for (const d of ['tr', 'en']) Object.assign(METIN[d], METIN[d].yilbasi)
       }
 
       // Marka işareti — public/icon.svg'nin aynısı, parçaları ayrı ayrı
@@ -873,18 +1074,26 @@
       let tahta = { x: 0, y: 0, en: 0, boy: 0, olcek: 1 }
       let hazir = false
 
-      /** Görseli iki yoldan da dene: dev sunucusunda /samples, dosyadan ../public/samples */
+      /**
+       * Görseli sırayla dener: dev sunucusunda `/samples`, dosyadan
+       * açıldıysa `../public/samples`. Uzantı verilmediyse önce `.jpg`,
+       * sonra `.svg` — ressamlı eserler JPEG, yılbaşı tabloları SVG.
+       * SVG'de de `naturalWidth/Height` dolu geliyor (dosyalarda `width` ve
+       * `height` öznitelikleri var), kesim matematiği değişmiyor.
+       */
       function gorselYukle(ad) {
+        const uzantilar = /\.(jpg|jpeg|png|svg)$/i.test(ad) ? [''] : ['.jpg', '.svg']
+        const adaylar = []
+        for (const u of uzantilar) adaylar.push(`/samples/${ad}${u}`, `../public/samples/${ad}${u}`)
         return new Promise((coz, red) => {
           const img = new Image()
-          let ikinci = false
+          let i = 0
           img.onload = () => coz(img)
           img.onerror = () => {
-            if (ikinci) return red(new Error('görsel yüklenemedi: ' + ad))
-            ikinci = true
-            img.src = `../public/samples/${ad}.jpg`
+            if (++i >= adaylar.length) return red(new Error('görsel yüklenemedi: ' + ad))
+            img.src = adaylar[i]
           }
-          img.src = `/samples/${ad}.jpg`
+          img.src = adaylar[0]
         })
       }
 
@@ -1301,6 +1510,10 @@
         adimAlt: E('adimAlt'),
         ozellik: E('ozellik'),
         ozellikYazi: E('ozellikYazi'),
+        galeri: E('galeri'),
+        kilit: E('kilit'),
+        kilitSayac: E('kilitSayac'),
+        kilitKol: document.querySelector('#kilit .kol'),
         kamera: E('kamera'),
         balon1: E('balon1'),
         balon2: E('balon2'),
@@ -1314,6 +1527,35 @@
       }
       const sesCubuklari = el.kamera.querySelectorAll('.ses i')
 
+      /**
+       * MEVSİMLİK: ADIM 1'de görünen hazır yılbaşı tabloları şeridi.
+       * Sıra `src/samples.ts`'teki 'yilbasi' kategorisiyle aynı — videoyu
+       * görüp siteye gelen kişi galeride aynı dördünü aynı sırada bulmalı.
+       * Normal temada hiç kurulmuyor; şerit boş kalır, yer kaplamaz.
+       */
+      const GALERI = [
+        'yilbasi-agaci.svg',
+        'kis-kasabasi.svg',
+        'yeni-yil-gecesi.svg',
+        'kar-taneleri.svg',
+      ]
+      if (TEMA === 'yilbasi') {
+        for (const ad of GALERI) {
+          const kutu = document.createElement('figure')
+          if (ad === ESER) kutu.className = 'secili'
+          const img = document.createElement('img')
+          img.alt = ''
+          // gorselYukle ile aynı geri düşüş: dosyadan açıldığında /samples yok
+          img.onerror = () => {
+            img.onerror = null
+            img.src = `../public/samples/${ad}`
+          }
+          img.src = `/samples/${ad}`
+          kutu.append(img)
+          el.galeri.append(kutu)
+        }
+      }
+
       function dilYaz() {
         const m = METIN[dil]
         el.slogan.textContent = m.slogan
@@ -1323,6 +1565,8 @@
         el.balon1.innerHTML = `<b>${m.balon1[0]}</b>${m.balon1[1]}`
         el.balon2.innerHTML = `<b>${m.balon2[0]}</b>${m.balon2[1]}`
         E('kameraBas').textContent = m.kameraBas
+        E('kilitAd').textContent = m.kilitAd
+        E('kilitTarih').textContent = m.kilitTarih
         E('hatiraEtiket').textContent = m.hatiraEtiket
         E('hatiraPilYazi').textContent = m.hatiraPil
         E('surprizBas').textContent = m.surpriz[0]
@@ -1379,9 +1623,13 @@
         katYaz(el.slogan, pencere(t, S.giris[0] + 1.25, S.giris[1], 0.3), 26)
 
         // Adım başlıkları: foto / dagil / coz sahnelerinin başında
+        // ADIM 2'nin penceresi `kilit`in başından `dagil`in sonuna kadar.
+        // Tek ifade iki temaya da uyuyor: normal temada `kilit` sıfır
+        // uzunlukta olduğu için pencere eskisiyle birebir aynı kalıyor,
+        // yılbaşı temasında kilit sahnesini de kapsıyor.
         const adimlar = [
           [S.foto[0], S.foto[1] + 0.15, 0],
-          [S.dagil[0] + 0.05, S.dagil[1] + 0.15, 1],
+          [S.kilit[0], S.dagil[1] + 0.15, 1],
           [S.coz[0] + 0.1, S.coz[0] + 1.8, 2],
         ]
         let adimAlfa = 0
@@ -1413,6 +1661,44 @@
           }
         }
         katYaz(el.ozellik, oAlfa, 26)
+
+        /*
+          Hazır yılbaşı tabloları şeridi (MEVSİMLİK). ADIM 1 ile birlikte
+          açılıyor, kilit kartı gelmeden kapanıyor — ikisi aynı anda
+          ekranda durursa üst yarı kalabalıklaşıyor. Normal temada şerit
+          boş olduğu için görünür bir şey yok.
+        */
+        katYaz(el.galeri, pencere(t, S.foto[0] - 0.12, S.foto[1] + 0.22, 0.3), 18)
+
+        /*
+          Özel gün kilidi (MEVSİMLİK). Normal temada `kilit` penceresi sıfır
+          uzunlukta, o yüzden `kilitAlfa` hep 0 kalıyor ve bu blok hiçbir şey
+          çizmiyor — ikinci bir kod yolu yok.
+
+          Geri sayım gerçek saatten değil `t`den besleniyor: 23 gün 4 saat
+          hızla eriyip "açıldı"ya dönüyor. Rakamlar ürünün kendi biçiminde
+          (`geriSayim`, HomeScreen) yazılıyor.
+        */
+        const kilitVar = S.kilit[1] > S.kilit[0]
+        const kilitAlfa = kilitVar ? pencere(t, S.kilit[0] + 0.1, S.kilit[1], 0.35) : 0
+        el.kilit.style.opacity = kilitAlfa
+        el.kilit.style.transform = `translateY(${(1 - kilitAlfa) * 26}px) scale(${karis(0.94, 1, kilitAlfa)})`
+        if (kilitAlfa > 0) {
+          const bas = S.kilit[0] + 0.55
+          const erime = kis((t - bas) / 1.6)
+          const kalanDk = (1 - easeOut(erime)) * (23 * 24 * 60 + 4 * 60)
+          el.kilitSayac.textContent =
+            erime >= 1
+              ? m.sayacAcildi
+              : m.sayacKalan
+                  .replace('{gun}', String(Math.floor(kalanDk / 1440)))
+                  .replace('{saat}', String(Math.floor((kalanDk % 1440) / 60)))
+          // Sayaç bitince asma kilidin kolu kalkıp yana dönüyor
+          const ac = kis((t - (bas + 1.6)) / 0.45)
+          if (el.kilitKol) {
+            el.kilitKol.style.transform = `translateY(${-11 * ac}px) rotate(${-26 * ac}deg)`
+          }
+        }
 
         // Görüşme paneli — "Sesli görüşme ve sohbet" beat'iyle birlikte
         const kamAlfa = pencere(t, S.coz[0] + 2.9, S.bitis[0] + 0.05, 0.3)

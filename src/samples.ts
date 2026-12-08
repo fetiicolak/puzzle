@@ -5,13 +5,22 @@
 // kullanıma da uygundur. Ressamı olan eserlerde ad ve ressam gösterilir.
 
 /** Galeri filtreleri. Sanat tarihi sınıfı değil, "ne görmek istiyorum" sorusu. */
-export type Kategori = 'turk' | 'portre' | 'sahne' | 'manzara' | 'doga' | 'hayvan' | 'desen'
+export type Kategori =
+  | 'yilbasi'
+  | 'turk'
+  | 'portre'
+  | 'sahne'
+  | 'manzara'
+  | 'doga'
+  | 'hayvan'
+  | 'desen'
 
 /**
  * Kategori adları Türkçe tutuluyor; gösterilirken `ceviri()`'den geçiyor.
  * Eser adları ve ressamlar çevrilmiyor — özel isim.
  */
 export const KATEGORI_ADI: Record<Kategori, string> = {
+  yilbasi: 'Yılbaşı & kış',
   turk: 'Türk resmi',
   portre: 'Portreler',
   sahne: 'Ünlü sahneler',
@@ -23,6 +32,7 @@ export const KATEGORI_ADI: Record<Kategori, string> = {
 
 /** Filtre çubuğunda görünecek sıra */
 export const KATEGORI_SIRASI: Kategori[] = [
+  'yilbasi',
   'turk',
   'portre',
   'sahne',
@@ -44,6 +54,15 @@ export interface Sample {
 }
 
 export const SAMPLES: Sample[] = [
+  // --- yılbaşı ve kış ---
+  // Bu dördü elle çizilmiş SVG, ressamı yok. Listenin başında duruyorlar:
+  // galeri ilk 12 eseri gösteriyor, mevsim geçince aşağıya alınabilirler
+  // (kategori kalsın — kar temalı eserler yılın geri kalanında da duruyor).
+  { file: 'yilbasi-agaci.svg', title: 'Yılbaşı Ağacı', kategori: 'yilbasi' },
+  { file: 'kis-kasabasi.svg', title: 'Kış Kasabası', kategori: 'yilbasi' },
+  { file: 'yeni-yil-gecesi.svg', title: 'Yeni Yıl Gecesi', kategori: 'yilbasi' },
+  { file: 'kar-taneleri.svg', title: 'Kar Taneleri', kategori: 'yilbasi' },
+
   // --- Türk resmi ---
   {
     file: 'kaplumbaga-terbiyecisi.jpg',

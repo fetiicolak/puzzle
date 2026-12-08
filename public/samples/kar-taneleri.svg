@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <!-- Kar taneleri. Tek bir tane tanımlanıp farklı ölçek/dönüş/renkle
+       kullanılıyor; boyutlar bilerek çok farklı, yoksa bütün parçalar
+       birbirine benziyor ve yapboz "rastgele nokta" gibi okunuyor. -->
+  <defs>
+    <linearGradient id="gece" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a2545"/>
+      <stop offset="0.5" stop-color="#14456f"/>
+      <stop offset="1" stop-color="#0d2b4e"/>
+    </linearGradient>
+    <radialGradient id="isik" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#9ad7ff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#9ad7ff" stop-opacity="0"/>
+    </radialGradient>
+    <g id="tane" stroke-linecap="round">
+      <g stroke-width="5">
+        <path d="M0 -50 V50"/><path d="M-43 -25 L43 25"/><path d="M-43 25 L43 -25"/>
+      </g>
+      <g stroke-width="4">
+        <path d="M0 -34 L-13 -47"/><path d="M0 -34 L13 -47"/>
+        <path d="M0 34 L-13 47"/><path d="M0 34 L13 47"/>
+        <path d="M-29 -17 L-45 -18"/><path d="M-29 -17 L-31 -34"/>
+        <path d="M29 17 L45 18"/><path d="M29 17 L31 34"/>
+        <path d="M-29 17 L-45 18"/><path d="M-29 17 L-31 34"/>
+        <path d="M29 -17 L45 -18"/><path d="M29 -17 L31 -34"/>
+      </g>
+      <circle r="7" stroke="none"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#gece)"/>
+  <circle cx="300" cy="220" r="320" fill="url(#isik)"/>
+  <circle cx="930" cy="700" r="300" fill="url(#isik)"/>
+
+  <!-- arka plan dokusu -->
+  <g fill="#cfeaff">
+    <g opacity="0.5">
+      <circle cx="70" cy="90" r="3"/><circle cx="190" cy="40" r="2"/><circle cx="410" cy="110" r="2.5"/>
+      <circle cx="640" cy="50" r="2"/><circle cx="860" cy="120" r="3"/><circle cx="1080" cy="60" r="2.5"/>
+      <circle cx="120" cy="340" r="2.5"/><circle cx="350" cy="420" r="2"/><circle cx="560" cy="300" r="2.5"/>
+      <circle cx="790" cy="400" r="2"/><circle cx="1010" cy="330" r="3"/><circle cx="1160" cy="450" r="2"/>
+      <circle cx="60" cy="620" r="2.5"/><circle cx="280" cy="700" r="2"/><circle cx="500" cy="620" r="3"/>
+      <circle cx="720" cy="720" r="2"/><circle cx="940" cy="640" r="2.5"/><circle cx="1130" cy="760" r="2"/>
+      <circle cx="210" cy="860" r="3"/><circle cx="430" cy="840" r="2"/><circle cx="660" cy="870" r="2.5"/>
+      <circle cx="880" cy="850" r="2"/><circle cx="1070" cy="880" r="3"/><circle cx="30" cy="770" r="2"/>
+    </g>
+    <g opacity="0.22">
+      <circle cx="150" cy="170" r="6"/><circle cx="480" cy="230" r="5"/><circle cx="760" cy="180" r="6"/>
+      <circle cx="1120" cy="220" r="5"/><circle cx="250" cy="520" r="6"/><circle cx="620" cy="480" r="5"/>
+      <circle cx="980" cy="520" r="6"/><circle cx="120" cy="820" r="5"/><circle cx="560" cy="770" r="6"/>
+      <circle cx="840" cy="780" r="5"/><circle cx="1180" cy="620" r="6"/><circle cx="380" cy="60" r="5"/>
+    </g>
+  </g>
+
+  <!-- büyük tane -->
+  <use href="#tane" transform="translate(600 440) scale(3.1)" stroke="#ffffff" fill="#ffffff" opacity="0.95"/>
+  <use href="#tane" transform="translate(600 440) scale(3.1) rotate(30)" stroke="#bfe6ff" fill="#bfe6ff" opacity="0.5"/>
+
+  <!-- orta taneler -->
+  <use href="#tane" transform="translate(200 180) scale(1.6) rotate(15)" stroke="#eaf6ff" fill="#eaf6ff" opacity="0.9"/>
+  <use href="#tane" transform="translate(1010 200) scale(1.75) rotate(-20)" stroke="#d6efff" fill="#d6efff" opacity="0.9"/>
+  <use href="#tane" transform="translate(170 700) scale(1.9) rotate(40)" stroke="#ffffff" fill="#ffffff" opacity="0.85"/>
+  <use href="#tane" transform="translate(1030 710) scale(1.55) rotate(-8)" stroke="#eaf6ff" fill="#eaf6ff" opacity="0.9"/>
+  <use href="#tane" transform="translate(600 110) scale(1.35) rotate(25)" stroke="#bfe6ff" fill="#bfe6ff" opacity="0.85"/>
+  <use href="#tane" transform="translate(600 800) scale(1.45) rotate(-32)" stroke="#d6efff" fill="#d6efff" opacity="0.85"/>
+
+  <!-- küçük taneler -->
+  <g opacity="0.8">
+    <use href="#tane" transform="translate(390 330) scale(0.85) rotate(10)" stroke="#9fd8ff" fill="#9fd8ff"/>
+    <use href="#tane" transform="translate(830 320) scale(0.95) rotate(-14)" stroke="#eaf6ff" fill="#eaf6ff"/>
+    <use href="#tane" transform="translate(360 600) scale(0.9) rotate(28)" stroke="#eaf6ff" fill="#eaf6ff"/>
+    <use href="#tane" transform="translate(840 610) scale(0.8) rotate(-25)" stroke="#9fd8ff" fill="#9fd8ff"/>
+    <use href="#tane" transform="translate(90 420) scale(0.7) rotate(18)" stroke="#d6efff" fill="#d6efff"/>
+    <use href="#tane" transform="translate(1120 430) scale(0.75) rotate(-18)" stroke="#d6efff" fill="#d6efff"/>
+    <use href="#tane" transform="translate(300 60) scale(0.55) rotate(35)" stroke="#9fd8ff" fill="#9fd8ff"/>
+    <use href="#tane" transform="translate(900 55) scale(0.6) rotate(-35)" stroke="#9fd8ff" fill="#9fd8ff"/>
+    <use href="#tane" transform="translate(470 870) scale(0.6) rotate(12)" stroke="#9fd8ff" fill="#9fd8ff"/>
+    <use href="#tane" transform="translate(760 860) scale(0.55) rotate(-12)" stroke="#9fd8ff" fill="#9fd8ff"/>
+    <use href="#tane" transform="translate(40 110) scale(0.5) rotate(22)" stroke="#bfe6ff" fill="#bfe6ff"/>
+    <use href="#tane" transform="translate(1160 120) scale(0.5) rotate(-22)" stroke="#bfe6ff" fill="#bfe6ff"/>
+    <use href="#tane" transform="translate(60 880) scale(0.5) rotate(-5)" stroke="#bfe6ff" fill="#bfe6ff"/>
+    <use href="#tane" transform="translate(1150 880) scale(0.5) rotate(5)" stroke="#bfe6ff" fill="#bfe6ff"/>
+    <use href="#tane" transform="translate(240 390) scale(0.45) rotate(8)" stroke="#eaf6ff" fill="#eaf6ff"/>
+    <use href="#tane" transform="translate(980 390) scale(0.45) rotate(-8)" stroke="#eaf6ff" fill="#eaf6ff"/>
+    <use href="#tane" transform="translate(450 150) scale(0.42) rotate(30)" stroke="#d6efff" fill="#d6efff"/>
+    <use href="#tane" transform="translate(770 140) scale(0.42) rotate(-30)" stroke="#d6efff" fill="#d6efff"/>
+    <use href="#tane" transform="translate(250 820) scale(0.45) rotate(16)" stroke="#d6efff" fill="#d6efff"/>
+    <use href="#tane" transform="translate(960 810) scale(0.45) rotate(-16)" stroke="#d6efff" fill="#d6efff"/>
+  </g>
+</svg>

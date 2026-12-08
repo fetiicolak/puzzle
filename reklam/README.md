@@ -33,6 +33,7 @@ npm i --no-save puppeteer-core @ffmpeg-installer/ffmpeg
 node reklam/render.js                             # -> reklam-tanitim-tr.mp4
 node reklam/render.js --dil=en --cikti=promo-en.mp4
 node reklam/render.js --eser=yildizli-gece --parca=48 --fps=60
+node reklam/render.js --tema=yilbasi --cikti=yilbasi-tr.mp4   # MEVSİMLİK
 ```
 
 Çıktı 1080x1920, H.264 High, yuv420p, 30 fps ve sessiz bir AAC izi taşıyor
@@ -72,6 +73,15 @@ TikTok / YouTube Shorts'a doğrudan yüklenebiliyor.
   `node reklam/render.js` "Cannot find module" diye düşüyor. Bir kez oldu
   (2026-12-08, audit fix sonrası). Çare kurulum satırını tekrar çalıştırmak:
   `npm i --no-save puppeteer-core @ffmpeg-installer/ffmpeg`
+- **MEVSİMLİK `?tema=yilbasi` (16,4 sn).** Araya "özel gün kilidi" sahnesi
+  giriyor, metinler değişiyor, tahtaya `yilbasi-agaci.svg` geliyor ve ADIM
+  1'de hazır yılbaşı tablolarının şeridi (`#galeri`) açılıyor. `kilit`
+  penceresi normal temada **sıfır uzunlukta**, şerit de boş kurulduğu için
+  ikinci bir kod yolu yok — normal tema 15,1 sn olarak aynen duruyor
+  (ölçüldü). Ocakta `#kilit`, `#galeri` ve `CIZELGE.yilbasi` silinebilir.
+- **Şerit `src/samples.ts`'teki 'yilbasi' kategorisiyle aynı sırada.** Videoyu
+  görüp siteye gelen kişi galeride aynı dördünü aynı yerde bulmalı; birini
+  değiştirirsen ötekini de değiştir.
 - **Sayfa arka plandayken saat ilerlemiyor.** `requestAnimationFrame`
   görünmeyen sekmede durduruyor. `render.js` bu yüzden saati hiç
   kullanmıyor; rAF'ı devre dışı bırakıp `t`yi kendisi ilerletiyor.

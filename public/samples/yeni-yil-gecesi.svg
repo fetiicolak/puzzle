@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <!-- Yeni yıl gecesi: havai fişek ve şehir silueti. Alt şeritteki
+       pencereler bilerek çok sayıda ve farklı renkte — siluet tek renk
+       kalırsa oradan kesilen parçalar ayırt edilemiyor. -->
+  <defs>
+    <linearGradient id="gokyuzu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#140b2e"/>
+      <stop offset="0.5" stop-color="#2a1150"/>
+      <stop offset="1" stop-color="#4a1b55"/>
+    </linearGradient>
+    <radialGradient id="patlama" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.5"/>
+      <stop offset="0.5" stop-color="#ffd27a" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="su" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b1546"/>
+      <stop offset="1" stop-color="#100a22"/>
+    </linearGradient>
+    <g id="fisek" stroke-linecap="round">
+      <g stroke-width="4">
+        <path d="M0 0 L0 -110"/><path d="M0 0 L42 -102"/><path d="M0 0 L78 -78"/>
+        <path d="M0 0 L102 -42"/><path d="M0 0 L110 0"/><path d="M0 0 L102 42"/>
+        <path d="M0 0 L78 78"/><path d="M0 0 L42 102"/><path d="M0 0 L0 110"/>
+        <path d="M0 0 L-42 102"/><path d="M0 0 L-78 78"/><path d="M0 0 L-102 42"/>
+        <path d="M0 0 L-110 0"/><path d="M0 0 L-102 -42"/><path d="M0 0 L-78 -78"/>
+        <path d="M0 0 L-42 -102"/>
+      </g>
+      <g stroke="none">
+        <circle cx="0" cy="-118" r="6"/><circle cx="45" cy="-110" r="6"/><circle cx="84" cy="-84" r="6"/>
+        <circle cx="110" cy="-45" r="6"/><circle cx="118" cy="0" r="6"/><circle cx="110" cy="45" r="6"/>
+        <circle cx="84" cy="84" r="6"/><circle cx="45" cy="110" r="6"/><circle cx="0" cy="118" r="6"/>
+        <circle cx="-45" cy="110" r="6"/><circle cx="-84" cy="84" r="6"/><circle cx="-110" cy="45" r="6"/>
+        <circle cx="-118" cy="0" r="6"/><circle cx="-110" cy="-45" r="6"/><circle cx="-84" cy="-84" r="6"/>
+        <circle cx="-45" cy="-110" r="6"/>
+      </g>
+    </g>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#gokyuzu)"/>
+
+  <!-- yıldızlar -->
+  <g fill="#fff">
+    <g opacity="0.8">
+      <circle cx="60" cy="60" r="2.5"/><circle cx="180" cy="120" r="2"/><circle cx="300" cy="40" r="2.5"/>
+      <circle cx="480" cy="90" r="2"/><circle cx="700" cy="40" r="2.5"/><circle cx="900" cy="100" r="2"/>
+      <circle cx="1080" cy="50" r="2.5"/><circle cx="1160" cy="150" r="2"/><circle cx="120" cy="230" r="2"/>
+      <circle cx="620" cy="160" r="2"/><circle cx="1020" cy="230" r="2.5"/><circle cx="390" cy="200" r="2"/>
+    </g>
+    <g opacity="0.4">
+      <circle cx="240" cy="300" r="2"/><circle cx="560" cy="260" r="2"/><circle cx="820" cy="300" r="2"/>
+      <circle cx="1120" cy="330" r="2"/><circle cx="40" cy="380" r="2"/><circle cx="460" cy="360" r="2"/>
+      <circle cx="960" cy="400" r="2"/><circle cx="700" cy="420" r="2"/><circle cx="160" cy="450" r="2"/>
+      <circle cx="1180" cy="460" r="2"/><circle cx="340" cy="120" r="2"/><circle cx="880" cy="200" r="2"/>
+    </g>
+  </g>
+
+  <!-- fişek haleleri -->
+  <circle cx="280" cy="260" r="200" fill="url(#patlama)"/>
+  <circle cx="880" cy="200" r="180" fill="url(#patlama)"/>
+  <circle cx="620" cy="400" r="160" fill="url(#patlama)"/>
+
+  <!-- fişekler -->
+  <use href="#fisek" transform="translate(280 260) scale(1.35)" stroke="#ffd166" fill="#fff3c4"/>
+  <use href="#fisek" transform="translate(280 260) scale(0.8) rotate(11)" stroke="#ff8a5c" fill="#ffd1b8" opacity="0.9"/>
+  <use href="#fisek" transform="translate(880 200) scale(1.15) rotate(11)" stroke="#8ad4ff" fill="#e3f5ff"/>
+  <use href="#fisek" transform="translate(880 200) scale(0.68)" stroke="#c89bff" fill="#efe3ff" opacity="0.9"/>
+  <use href="#fisek" transform="translate(620 400) scale(1) rotate(5)" stroke="#ff7fa8" fill="#ffd9e5"/>
+  <use href="#fisek" transform="translate(620 400) scale(0.58) rotate(16)" stroke="#ffd166" fill="#fff3c4" opacity="0.9"/>
+  <use href="#fisek" transform="translate(130 480) scale(0.6) rotate(8)" stroke="#9affd0" fill="#e2fff2" opacity="0.85"/>
+  <use href="#fisek" transform="translate(1070 430) scale(0.65) rotate(-8)" stroke="#ffd166" fill="#fff3c4" opacity="0.85"/>
+  <use href="#fisek" transform="translate(430 120) scale(0.45) rotate(14)" stroke="#8ad4ff" fill="#e3f5ff" opacity="0.8"/>
+  <use href="#fisek" transform="translate(760 95) scale(0.4) rotate(-14)" stroke="#ff7fa8" fill="#ffd9e5" opacity="0.8"/>
+
+  <!-- yükselen izler -->
+  <g stroke="#ffd9a0" stroke-width="2.5" stroke-linecap="round" opacity="0.5" fill="none">
+    <path d="M200 700 Q 240 560 275 400"/>
+    <path d="M980 710 Q 930 520 886 330"/>
+    <path d="M520 720 Q 575 600 615 520"/>
+  </g>
+
+  <!-- şehir silueti -->
+  <g>
+    <rect y="620" width="1200" height="180" fill="#1b0f33"/>
+    <g fill="#140b28">
+      <rect x="20" y="540" width="90" height="260"/><rect x="130" y="590" width="70" height="210"/>
+      <rect x="215" y="500" width="100" height="300"/><rect x="330" y="575" width="80" height="225"/>
+      <rect x="425" y="530" width="95" height="270"/><rect x="535" y="600" width="70" height="200"/>
+      <rect x="620" y="480" width="105" height="320"/><rect x="740" y="560" width="85" height="240"/>
+      <rect x="840" y="605" width="75" height="195"/><rect x="930" y="515" width="100" height="285"/>
+      <rect x="1045" y="580" width="80" height="220"/><rect x="1140" y="620" width="60" height="180"/>
+    </g>
+    <!-- kule -->
+    <path d="M265 500 L265 470 L268 470 L268 440 L262 440 L262 470 L265 470" fill="#140b28"/>
+    <path d="M660 480 L660 420 L690 420 L690 480 Z" fill="#140b28"/>
+    <rect x="668" y="380" width="6" height="44" fill="#140b28"/>
+    <circle cx="671" cy="374" r="7" fill="#ff6b6b" opacity="0.9"/>
+  </g>
+
+  <!-- pencereler -->
+  <g>
+    <g fill="#ffd166" opacity="0.95">
+      <rect x="34" y="560" width="14" height="18"/><rect x="62" y="560" width="14" height="18"/>
+      <rect x="34" y="600" width="14" height="18"/><rect x="90" y="600" width="14" height="18"/>
+      <rect x="62" y="640" width="14" height="18"/><rect x="34" y="680" width="14" height="18"/>
+      <rect x="229" y="520" width="16" height="20"/><rect x="263" y="520" width="16" height="20"/>
+      <rect x="229" y="565" width="16" height="20"/><rect x="291" y="565" width="16" height="20"/>
+      <rect x="263" y="610" width="16" height="20"/><rect x="229" y="655" width="16" height="20"/>
+      <rect x="291" y="700" width="16" height="20"/>
+      <rect x="634" y="500" width="17" height="21"/><rect x="668" y="500" width="17" height="21"/>
+      <rect x="700" y="545" width="17" height="21"/><rect x="634" y="545" width="17" height="21"/>
+      <rect x="668" y="590" width="17" height="21"/><rect x="700" y="635" width="17" height="21"/>
+      <rect x="634" y="680" width="17" height="21"/><rect x="668" y="725" width="17" height="21"/>
+      <rect x="944" y="535" width="16" height="20"/><rect x="978" y="535" width="16" height="20"/>
+      <rect x="1006" y="580" width="16" height="20"/><rect x="944" y="580" width="16" height="20"/>
+      <rect x="978" y="625" width="16" height="20"/><rect x="944" y="670" width="16" height="20"/>
+      <rect x="1006" y="715" width="16" height="20"/>
+    </g>
+    <g fill="#9ad7ff" opacity="0.8">
+      <rect x="144" y="612" width="13" height="17"/><rect x="172" y="612" width="13" height="17"/>
+      <rect x="144" y="652" width="13" height="17"/><rect x="172" y="692" width="13" height="17"/>
+      <rect x="344" y="596" width="14" height="18"/><rect x="376" y="596" width="14" height="18"/>
+      <rect x="344" y="640" width="14" height="18"/><rect x="376" y="684" width="14" height="18"/>
+      <rect x="549" y="622" width="13" height="17"/><rect x="577" y="622" width="13" height="17"/>
+      <rect x="549" y="662" width="13" height="17"/><rect x="577" y="702" width="13" height="17"/>
+      <rect x="854" y="626" width="13" height="17"/><rect x="886" y="626" width="13" height="17"/>
+      <rect x="854" y="666" width="13" height="17"/><rect x="886" y="706" width="13" height="17"/>
+      <rect x="1152" y="642" width="13" height="17"/><rect x="1180" y="642" width="13" height="17"/>
+      <rect x="1152" y="686" width="13" height="17"/>
+    </g>
+    <g fill="#ffb3c7" opacity="0.8">
+      <rect x="439" y="552" width="15" height="19"/><rect x="473" y="552" width="15" height="19"/>
+      <rect x="494" y="596" width="15" height="19"/><rect x="439" y="596" width="15" height="19"/>
+      <rect x="473" y="640" width="15" height="19"/><rect x="439" y="684" width="15" height="19"/>
+      <rect x="754" y="582" width="14" height="18"/><rect x="786" y="582" width="14" height="18"/>
+      <rect x="754" y="624" width="14" height="18"/><rect x="786" y="666" width="14" height="18"/>
+      <rect x="1059" y="602" width="14" height="18"/><rect x="1091" y="602" width="14" height="18"/>
+      <rect x="1059" y="644" width="14" height="18"/><rect x="1091" y="688" width="14" height="18"/>
+    </g>
+  </g>
+
+  <!-- su ve yansıma -->
+  <rect y="800" width="1200" height="100" fill="url(#su)"/>
+  <g opacity="0.3">
+    <g fill="#ffd166">
+      <rect x="34" y="812" width="14" height="10"/><rect x="229" y="820" width="16" height="11"/>
+      <rect x="634" y="830" width="17" height="12"/><rect x="944" y="815" width="16" height="11"/>
+      <rect x="668" y="860" width="17" height="10"/><rect x="263" y="872" width="16" height="9"/>
+    </g>
+    <g fill="#9ad7ff">
+      <rect x="344" y="825" width="14" height="10"/><rect x="549" y="840" width="13" height="10"/>
+      <rect x="854" y="828" width="13" height="10"/><rect x="1152" y="852" width="13" height="9"/>
+    </g>
+    <g fill="#ffb3c7">
+      <rect x="439" y="848" width="15" height="10"/><rect x="754" y="818" width="14" height="10"/>
+      <rect x="1059" y="866" width="14" height="9"/>
+    </g>
+  </g>
+  <g stroke="#6a4b8f" stroke-width="2" opacity="0.35" fill="none">
+    <path d="M0 822 H1200"/><path d="M0 848 H1200"/><path d="M0 874 H1200"/>
+  </g>
+</svg>
