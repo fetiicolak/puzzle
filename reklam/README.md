@@ -66,6 +66,12 @@ TikTok / YouTube Shorts'a doğrudan yüklenebiliyor.
   dikey eserde de yatay eserde de tutmuyor. Yerini değiştireceksen
   `BITIS_OLCEK` / `BITIS_KAY` ile birlikte düşün — tuvaldeki küçülme de
   aynı iki sayıdan besleniyor.
+- **`npm audit fix` / `npm ci` render paketlerini siliyor.** `puppeteer-core`
+  ve `@ffmpeg-installer/ffmpeg` bilerek `--no-save` ile kuruluyor, yani
+  `package.json`'da yokler; npm ağacı her temizlediğinde budanıyorlar ve
+  `node reklam/render.js` "Cannot find module" diye düşüyor. Bir kez oldu
+  (2026-12-08, audit fix sonrası). Çare kurulum satırını tekrar çalıştırmak:
+  `npm i --no-save puppeteer-core @ffmpeg-installer/ffmpeg`
 - **Sayfa arka plandayken saat ilerlemiyor.** `requestAnimationFrame`
   görünmeyen sekmede durduruyor. `render.js` bu yüzden saati hiç
   kullanmıyor; rAF'ı devre dışı bırakıp `t`yi kendisi ilerletiyor.
